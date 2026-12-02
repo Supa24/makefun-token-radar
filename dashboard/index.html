@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Signal Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Launch Signal Radar</h1>
+        <p class="tag">Pre-token protocols ranked by an implied value calibrated on the snapshot's own live markets.</p>
+      </div>
+    </div>
+    <div class="mast-stats" id="mastStats"></div>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Views">
+  <button data-tab="board" class="on">Pre-token board</button>
+  <button data-tab="live">Already trading</button>
+  <button data-tab="model">The model</button>
+</nav>
+<main id="app" tabindex="-1"></main>
+<footer class="foot" id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
