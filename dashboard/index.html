@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="sweep" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tag">Protocols that record no token yet, ranked by what a token would be worth if the record stayed as it is — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Snapshot summary"></section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label class="ctl grow">Search
+    <input id="q" type="search" placeholder="Protocol name or slug…" autocomplete="off">
+  </label>
+  <label class="ctl">Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label class="ctl">Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label class="ctl">Confidence
+    <select id="conf">
+      <option value="">Any</option><option value="high">High</option>
+      <option value="medium">Medium</option><option value="low">Low</option>
+    </select>
+  </label>
+  <label class="ctl check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <label class="ctl check"><input id="early" type="checkbox"> Early finds only</label>
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<p class="count" id="count" role="status"></p>
+
+<main class="layout">
+  <div class="boardwrap">
+    <table id="board">
+      <thead><tr>
+        <th data-key="rank" class="num sortable">#</th>
+        <th data-key="name" class="sortable">Protocol</th>
+        <th data-key="category" class="sortable">Category</th>
+        <th data-key="tvl_usd" class="num sortable">TVL</th>
+        <th data-key="change_7d" class="num sortable">7d</th>
+        <th data-key="age_days" class="num sortable">Tokenless</th>
+        <th data-key="implied_value_usd" class="num sortable">Implied value</th>
+        <th>Band (p25–p75)</th>
+        <th data-key="confidence" class="sortable">Conf.</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>
+      <h2>No protocol matches those filters</h2>
+      <p>The radar swept the whole board and found nothing. Loosen a filter — or reset them all.</p>
+      <button type="button" id="emptyReset">Reset filters</button>
+    </div>
+  </div>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail">
+    <p class="hint">Select a protocol to see its model breakdown and farm plan.</p>
+  </aside>
+</main>
+
+<section class="method" id="method">
+  <h2>How the implied value is derived</h2>
+  <div class="cols">
+    <div>
+      <p><strong>implied = TVL × category multiple × growth × age × breadth.</strong>
+      The multiple is not a constant somebody liked: it is the median market-cap/TVL of the
+      token-bearing protocols <em>in the same category</em> in this very snapshot, shrunk toward
+      the global median when a category has few peers, so two outliers cannot hijack the board.
+      A lending protocol is valued the way lending tokens actually trade.</p>
+      <p>Growth is damped with a saturating curve — a euphoric week is mostly incentives and
+      noise, so it can lift a value by at most 35%, never triple it. Time spent tokenless uses a
+      survival curve: a protocol that has run for years at real TVL and still records no token has
+      both survived and become overdue; a three-week-old protocol is discounted. Multi-chain
+      presence adds a capped distribution bonus.</p>
+      <p>Every row carries a <strong>band</strong>: the same formula run with the category peers'
+      25th- and 75th-percentile multiples. And a <strong>confidence</strong> label that counts the
+      evidence — peer count, reported growth, known age. A narrow band with high confidence is a
+      claim; a wide band with low confidence is a guess wearing a number.</p>
+    </div>
+    <div>
+      <h3>Calibration set (this snapshot)</h3>
+      <div id="calibration"></div>
+      <p class="fine">“Records no token” means the snapshot's DefiLlama record carries no token —
+      a protocol may still have one its record does not show. Wrapped, staked, bridged and
+      exchange products of tokens that already trade are excluded from the board entirely:
+      they are not launches waiting to happen. The implied value is this entry's own claim,
+      derived as above; it is not make.fun's claim, not a prediction that a token will be
+      issued, and not financial advice. Most protocols never issue a token.</p>
+    </div>
+  </div>
+</section>
+
+<section class="live" id="live">
+  <h2>Set aside: tokens that already trade</h2>
+  <p class="fine">These are not ranked — their token exists. They are shown because they are the
+  evidence the multiples were learned from: real market caps against real TVL, same snapshot.</p>
+  <div id="livetable"></div>
+</section>
+
+<footer>
+  <p id="foot"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
